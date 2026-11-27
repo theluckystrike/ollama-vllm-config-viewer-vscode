@@ -1,0 +1,335 @@
+{
+  "name": "zovo-ollama-vllm-config-viewer",
+  "displayName": "Ollama & vLLM Model Viewer",
+  "description": "Inspect Modelfile, litellm_config.yaml and vllm.yaml offline in VS Code: base model, quantization and VRAM estimate, context/temperature parameters, and system prompt and API-key hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/ollama-vllm-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/ollama-vllm-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/ollama-vllm-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ollama",
+    "modelfile",
+    "vllm",
+    "litellm",
+    "local-llm",
+    "vram",
+    "quantization",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-llmview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-llmview.viewer",
+        "displayName": "Ollama & vLLM Model Viewer",
+        "selector": [
+          {
+            "filenamePattern": "Modelfile"
+          },
+          {
+            "filenamePattern": "*.Modelfile"
+          },
+          {
+            "filenamePattern": "Modelfile.*"
+          },
+          {
+            "filenamePattern": "litellm_config.yaml"
+          },
+          {
+            "filenamePattern": "litellm_config.yml"
+          },
+          {
+            "filenamePattern": "vllm.yaml"
+          },
+          {
+            "filenamePattern": "vllm.yml"
+          },
+          {
+            "filenamePattern": "vllm_config.yaml"
+          },
+          {
+            "filenamePattern": "vllm_config.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoLlmview.openWith",
+        "title": "Open in Ollama & vLLM Model Viewer",
+        "category": "Ollama & vLLM Model Viewer",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "zovoLlmview.openSample",
+        "title": "Open the Sample Ollama Modelfile",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.auditLlmConfig",
+        "title": "Audit Ollama & vLLM config security (Pro, 1 free try)",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.diffLlmConfigs",
+        "title": "Compare two Ollama or vLLM configs (Pro, 1 free try)",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.exportLlmInventory",
+        "title": "Export Ollama & vLLM model inventory (Pro, 1 free try)",
+        "category": "Ollama & vLLM Model Viewer"
+      },
+      {
+        "command": "zovoLlmview.zovoPro.auditLlmConfig",
+        "title": "Zovo Pro: Audit Ollama & vLLM config security"
+      },
+      {
+        "command": "zovoLlmview.zovoPro.diffLlmConfigs",
+        "title": "Zovo Pro: Compare two Ollama or vLLM configs"
+      },
+      {
+        "command": "zovoLlmview.zovoPro.exportLlmInventory",
+        "title": "Zovo Pro: Export Ollama & vLLM model inventory"
+      },
+      {
+        "command": "zovoLlmview.zovoTitle.auditLlmConfig",
+        "title": "Zovo Pro: Audit Ollama & vLLM config security"
+      },
+      {
+        "command": "zovoLlmview.zovoTitle.diffLlmConfigs",
+        "title": "Zovo Pro: Compare two Ollama or vLLM configs"
+      },
+      {
+        "command": "zovoLlmview.zovoTitle.exportLlmInventory",
+        "title": "Zovo Pro: Export Ollama & vLLM model inventory"
+      },
+      {
+        "command": "zovoLlmview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLlmview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoLlmview.zovoTitle.auditLlmConfig",
+          "when": "activeCustomEditorId == 'zovo-llmview.viewer' && config.zovoLlmview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLlmview.zovoTitle.diffLlmConfigs",
+          "when": "activeCustomEditorId == 'zovo-llmview.viewer' && config.zovoLlmview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLlmview.zovoTitle.exportLlmInventory",
+          "when": "activeCustomEditorId == 'zovo-llmview.viewer' && config.zovoLlmview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoLlmview.openWith",
+          "when": "resourceFilename =~ /^(Modelfile(\\..+)?|.+\\.Modelfile|litellm_config\\.ya?ml|vllm(_config)?\\.ya?ml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.auditLlmConfig",
+          "when": "resourceFilename =~ /^(Modelfile(\\..+)?|.+\\.Modelfile|litellm_config\\.ya?ml|vllm(_config)?\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoLlmview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.diffLlmConfigs",
+          "when": "resourceFilename =~ /^(Modelfile(\\..+)?|.+\\.Modelfile|litellm_config\\.ya?ml|vllm(_config)?\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoLlmview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.exportLlmInventory",
+          "when": "resourceFilename =~ /^(Modelfile(\\..+)?|.+\\.Modelfile|litellm_config\\.ya?ml|vllm(_config)?\\.ya?ml)$/i && !explorerResourceIsFolder && config.zovoLlmview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoLlmview.auditLlmConfig",
+          "when": "config.zovoLlmview.showProTools"
+        },
+        {
+          "command": "zovoLlmview.diffLlmConfigs",
+          "when": "config.zovoLlmview.showProTools"
+        },
+        {
+          "command": "zovoLlmview.exportLlmInventory",
+          "when": "config.zovoLlmview.showProTools"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.auditLlmConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.diffLlmConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoLlmview.zovoPro.exportLlmInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoLlmview.zovoTitle.auditLlmConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoLlmview.zovoTitle.diffLlmConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoLlmview.zovoTitle.exportLlmInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ollama & vLLM Model Viewer",
+      "properties": {
+        "zovoLlmview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Local LLM config files up to this size open in Ollama & vLLM Model Viewer."
+        },
+        "zovoLlmview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed directives and model parameters shown on one page."
+        },
+        "zovoLlmview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoLlmview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 local LLM config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoLlmview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.llmview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoLlmview.start",
+        "title": "Get started with Ollama & vLLM Model Viewer",
+        "description": "Inspect Modelfile, litellm_config.yaml and vllm.yaml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Ollama, LiteLLM or vLLM config",
+            "description": "Click any Modelfile, litellm_config.yaml or vllm.yaml file in the Explorer, or run Open in Ollama & vLLM Model Viewer.\n[Open the sample Ollama Modelfile](command:zovoLlmview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An Ollama Modelfile open in the viewer showing base model, quantization and VRAM estimate, context and temperature parameters, and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoLlmview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

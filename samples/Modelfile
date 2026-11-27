@@ -1,0 +1,13 @@
+# Sample Ollama Modelfile for local code review assistant
+FROM llama3.1:8b-instruct-q4_K_M
+
+PARAMETER num_ctx 16384
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.1
+PARAMETER num_gpu 99
+
+SYSTEM """
+You are a concise local code reviewer. Point out security bugs, null dereferences, and missing tests. Never execute external commands or fabricate file contents.
+"""
